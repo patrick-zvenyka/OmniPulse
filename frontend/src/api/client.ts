@@ -6,6 +6,19 @@ export interface PaginatedResponse<T> {
 }
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || '/api';
+const TOKEN_STORAGE_KEY = 'omnipulse_auth_token';
+
+export function getStoredToken(): string | null {
+  return localStorage.getItem(TOKEN_STORAGE_KEY);
+}
+
+export function setStoredToken(token: string | null): void {
+  if (token) {
+    localStorage.setItem(TOKEN_STORAGE_KEY, token);
+  } else {
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+  }
+}
 
 export class ApiError extends Error {
   status: number;
@@ -20,9 +33,11 @@ export class ApiError extends Error {
 
 export async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`;
+  const token = getStoredToken();
   const res = await fetch(url, {
     headers: {
       'Content-Type': 'application/json',
+      ...(token ? { Authorization: `Token ${token}` } : {}),
       ...(options.headers || {}),
     },
     ...options,
