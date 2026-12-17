@@ -31,7 +31,7 @@ export function RoleLoginPage({ roleSlug }: { roleSlug: RoleSlug }) {
   return (
     <div style={{ maxWidth: 440, margin: '48px auto', padding: '0 20px' }}>
       <div style={{ textAlign: 'center', marginBottom: 18 }}>
-        <img src={logoMain} alt="OmniPulse" style={{ maxHeight: 64, width: 'auto' }} />
+        <img src={logoMain} alt="OmniPulse" className="login-logo" />
       </div>
       <form className="card" onSubmit={handleSubmit}>
         <h2 style={{ marginTop: 0 }}>{meta.label} Sign In</h2>
@@ -63,9 +63,8 @@ export function RoleLoginPage({ roleSlug }: { roleSlug: RoleSlug }) {
           {submitting ? 'Signing in...' : `Sign In as ${meta.label}`}
         </button>
 
-        <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+        <div style={{ marginTop: 14, textAlign: 'center', fontSize: 12 }}>
           <Link to="/">Switch Role</Link>
-          <span>Endpoint: <code>/api/auth/{roleSlug}/login/</code></span>
         </div>
       </form>
     </div>

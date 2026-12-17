@@ -42,7 +42,7 @@ export function RoleDashboardPage({ roleSlug }: { roleSlug: RoleSlug }) {
         <div>
           <h2>{data?.title ?? `${meta.label} Dashboard`}</h2>
           <p className="page-subtitle">
-            Signed in as {user.full_name} ({user.role_label}) · Endpoint: <code>/api/auth/{roleSlug}/dashboard/</code>
+            Signed in as {user.full_name} ({user.role_label})
           </p>
         </div>
         <Badge value={user.role} />

@@ -44,8 +44,8 @@ export function Layout() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <img src={logoIcon} alt="OmniPulse Logo" style={{ width: 34, height: 34, borderRadius: 6, objectFit: 'contain' }} />
+        <div className="brand">
+          <img src={logoIcon} alt="OmniPulse Logo" className="brand-logo" />
           <div>
             <h1>OmniPulse EHR</h1>
             <small>Local Hospital System</small>
