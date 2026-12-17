@@ -1,8 +1,13 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { Layout } from './components/Layout';
 import LandinPage from './pages/LandinPage';
+import { Layout as SystemAdminLayout } from './common/system-admin/Layout';
+import { Layout as MedicalSuperintendentLayout } from './common/medical-superintendent/Layout';
+import { Layout as MatronLayout } from './common/matron/Layout';
+import { Layout as DoctorLayout } from './common/doctor/Layout';
+import { Layout as NurseLayout } from './common/nurse/Layout';
+import { Layout as StudentNurseLayout } from './common/student-nurse/Layout';
 import { SystemAdminLoginPage } from './pages/system-admin/SystemAdminLoginPage';
 import { SystemAdminDashboardPage } from './pages/system-admin/SystemAdminDashboardPage';
 import { MedicalSuperintendentLoginPage } from './pages/medical-superintendent/MedicalSuperintendentLoginPage';
@@ -55,12 +60,22 @@ export function App() {
             <Route path="/nurse" element={<NurseLoginPage />} />
             <Route path="/student-nurse" element={<StudentNurseLoginPage />} />
 
-            <Route element={<Layout />}>
+            <Route element={<SystemAdminLayout />}>
               <Route path="/dashboard/system-admin" element={<SystemAdminDashboardPage />} />
+            </Route>
+            <Route element={<MedicalSuperintendentLayout />}>
               <Route path="/dashboard/medical-superintendent" element={<MedicalSuperintendentDashboardPage />} />
+            </Route>
+            <Route element={<MatronLayout />}>
               <Route path="/dashboard/matron" element={<MatronDashboardPage />} />
+            </Route>
+            <Route element={<DoctorLayout />}>
               <Route path="/dashboard/doctor" element={<DoctorDashboardPage />} />
+            </Route>
+            <Route element={<NurseLayout />}>
               <Route path="/dashboard/nurse" element={<NurseDashboardPage />} />
+            </Route>
+            <Route element={<StudentNurseLayout />}>
               <Route path="/dashboard/student-nurse" element={<StudentNurseDashboardPage />} />
             </Route>
           </Routes>
