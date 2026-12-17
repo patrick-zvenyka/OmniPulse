@@ -35,8 +35,8 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | 
   render() {
     if (this.state.error) {
       return (
-        <div style={{ maxWidth: 640, margin: '40px auto', padding: 20 }}>
-          <div className="error-banner">
+        <div className="max-w-xl mx-auto my-10 px-5">
+          <div className="rounded-lg bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700">
             <strong>Application Error:</strong> {this.state.error.message}
           </div>
         </div>
