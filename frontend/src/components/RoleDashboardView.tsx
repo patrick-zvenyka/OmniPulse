@@ -27,10 +27,10 @@ export function RoleDashboardPage({ roleSlug }: { roleSlug: RoleSlug }) {
           Sign in with a <strong>{meta.label}</strong> account to view this role dashboard.
         </p>
         <div style={{ marginTop: 14, display: 'flex', gap: 10 }}>
-          <Link className="btn btn-primary" to={`/login/${roleSlug}`}>
+          <Link className="btn btn-primary" to={`/${roleSlug}`}>
             Go to {meta.label} Sign In
           </Link>
-          <Link className="btn" to="/login">All Role Portals</Link>
+          <Link className="btn" to="/">All Role Portals</Link>
         </div>
       </div>
     );

@@ -1,14 +1,20 @@
 import { Link } from 'react-router-dom';
 import { HOSPITAL_ROLES } from '../api/auth';
+import logoMain from '../assets/logo-main.png';
 
-export function RoleHubPage() {
+export function LandinPage() {
   return (
-    <div style={{ maxWidth: 960, margin: '40px auto', padding: '0 20px' }}>
-      <div className="page-header">
-        <div>
-          <h2>OmniPulse Hospital Staff Portals</h2>
-          <p className="page-subtitle">Select your hospital role to sign in to your dedicated auth and dashboard</p>
-        </div>
+    <div style={{ maxWidth: 980, margin: '40px auto', padding: '0 20px' }}>
+      <div style={{ textAlign: 'center', marginBottom: 28 }}>
+        <img
+          src={logoMain}
+          alt="OmniPulse Hospital System"
+          style={{ maxHeight: 84, width: 'auto', marginBottom: 12 }}
+        />
+        <h2 style={{ margin: '0 0 6px' }}>OmniPulse Hospital Staff Portals</h2>
+        <p className="page-subtitle">
+          Select which endpoint you want to sign in to
+        </p>
       </div>
 
       <div className="grid-3">
@@ -20,7 +26,7 @@ export function RoleHubPage() {
               Auth endpoint: <code>/api/auth/{role.slug}/login/</code>
             </p>
             <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-              <Link className="btn btn-primary btn-sm" to={`/login/${role.slug}`}>
+              <Link className="btn btn-primary btn-sm" to={`/${role.slug}`}>
                 Sign In
               </Link>
               <Link className="btn btn-sm" to={`/dashboard/${role.slug}`}>
@@ -33,4 +39,6 @@ export function RoleHubPage() {
     </div>
   );
 }
+
+export default LandinPage;
 

@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { HOSPITAL_ROLES, type RoleSlug } from '../api/auth';
 import { useAuth } from '../context/AuthContext';
+import logoMain from '../assets/logo-main.png';
 
 export function RoleLoginPage({ roleSlug }: { roleSlug: RoleSlug }) {
   const meta = HOSPITAL_ROLES.find((r) => r.slug === roleSlug) ?? HOSPITAL_ROLES[0];
@@ -28,7 +29,10 @@ export function RoleLoginPage({ roleSlug }: { roleSlug: RoleSlug }) {
   };
 
   return (
-    <div style={{ maxWidth: 440, margin: '60px auto', padding: '0 20px' }}>
+    <div style={{ maxWidth: 440, margin: '48px auto', padding: '0 20px' }}>
+      <div style={{ textAlign: 'center', marginBottom: 18 }}>
+        <img src={logoMain} alt="OmniPulse" style={{ maxHeight: 64, width: 'auto' }} />
+      </div>
       <form className="card" onSubmit={handleSubmit}>
         <h2 style={{ marginTop: 0 }}>{meta.label} Sign In</h2>
         <p className="page-subtitle" style={{ marginBottom: 16 }}>{meta.description}</p>
@@ -60,7 +64,7 @@ export function RoleLoginPage({ roleSlug }: { roleSlug: RoleSlug }) {
         </button>
 
         <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-          <Link to="/login">Switch Role</Link>
+          <Link to="/">Switch Role</Link>
           <span>Endpoint: <code>/api/auth/{roleSlug}/login/</code></span>
         </div>
       </form>

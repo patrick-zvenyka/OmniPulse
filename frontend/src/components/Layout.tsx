@@ -14,6 +14,7 @@ import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import type { HealthStatus } from '../types/hospital';
 import { Badge } from './Badge';
+import logoIcon from '../assets/logo.png';
 
 const ROLE_NAV_ITEMS = [
   { to: '/dashboard/system-admin', label: 'System Admin', icon: ShieldCheck },
@@ -37,15 +38,18 @@ export function Layout() {
 
   const handleLogout = async () => {
     await logout();
-    navigate('/login');
+    navigate('/');
   };
 
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="brand">
-          <h1>OmniPulse EHR</h1>
-          <small>Local Hospital System</small>
+        <div className="brand" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img src={logoIcon} alt="OmniPulse Logo" style={{ width: 34, height: 34, borderRadius: 6, objectFit: 'contain' }} />
+          <div>
+            <h1>OmniPulse EHR</h1>
+            <small>Local Hospital System</small>
+          </div>
         </div>
         <nav className="nav-links">
           {ROLE_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
@@ -77,7 +81,7 @@ export function Layout() {
                 </button>
               </>
             ) : (
-              <Link className="btn btn-primary btn-sm" to="/login">
+              <Link className="btn btn-primary btn-sm" to="/">
                 <LogIn size={14} /> Staff Sign In
               </Link>
             )}
