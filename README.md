@@ -4,9 +4,11 @@ OmniPulse is a locally hosted Hospital Information & Electronic Health Record (E
 
 ## Architecture
 
-The backend is built with Django (`services/backend/core_api`) and uses a local SQLite database (`db.sqlite3`) by default for self-contained on-premises deployment.
+OmniPulse uses a decoupled local-first architecture designed to run on-premises:
+- **Backend (`backend/core_api`):** Django REST API and admin console backed by a local SQLite database (`db.sqlite3`) by default for self-contained hospital deployment.
+- **Frontend (`frontend`):** React web application for clinical workstations, patient intake, ward/bed management, pharmacy dispensing, and hospital administration, communicating with the local Django backend API.
 
-### Core Modules (`services/backend/core_api/apps/`)
+### Core Modules (`backend/core_api/apps/`)
 
 | App | Endpoint | Purpose |
 | --- | --- | --- |
@@ -24,18 +26,21 @@ The backend is built with Django (`services/backend/core_api`) and uses a local 
 ## Local Hosting Setup
 
 ### Prerequisites
-- Python 3.12+ with Django 5.2+ installed
+- **Backend:** Python 3.12+ with Django 5.2+
+- **Frontend:** Node.js 20+ and npm (for the React application in `frontend`)
 
-### 1. Initialize the Local Database
+### 1. Backend Setup (Django)
+
+Initialize the local database:
 
 ```bash
-cd services/backend/core_api
+cd backend/core_api
 python3 manage.py makemigrations
 python3 manage.py migrate
 python3 manage.py createsuperuser
 ```
 
-### 2. Run Locally
+### 2. Run the Django Backend Locally
 
 For single-machine local access (`http://127.0.0.1:8000`):
 
@@ -57,14 +62,31 @@ python3 manage.py runserver 0.0.0.0:8000
 | `OMNIPULSE_HOSPITAL_NAME` | `OmniPulse General Hospital` | Display name of the hospital |
 | `OMNIPULSE_HOSPITAL_CODE` | `OPGH-001` | Local hospital identifier code |
 | `OMNIPULSE_ALLOWED_HOSTS` | `localhost,127.0.0.1,[::1]` | Comma-separated allowed hostnames/IPs |
-| `OMNIPULSE_DB_PATH` | `services/backend/core_api/db.sqlite3` | Path to the local SQLite database file |
+| `OMNIPULSE_DB_PATH` | `backend/core_api/db.sqlite3` | Path to the local SQLite database file |
 | `DJANGO_DEBUG` | `True` | Enable/disable Django debug mode |
 | `DJANGO_SECRET_KEY` | *(dev key)* | Secret key for production/LAN deployments |
 
-### 3. Run Verification Checks & Tests
+### 3. Frontend Setup (React)
+
+From `frontend`, install dependencies and start the local development server (pointing to the Django backend at `http://127.0.0.1:8000`):
 
 ```bash
-cd services/backend/core_api
+cd frontend
+npm install
+npm run dev
+```
+
+For production on-premises hosting, build the static React bundle and serve it over the hospital LAN:
+
+```bash
+cd frontend
+npm run build
+```
+
+### 4. Run Backend Verification Checks & Tests
+
+```bash
+cd backend/core_api
 python3 manage.py check
 python3 manage.py test
 ```

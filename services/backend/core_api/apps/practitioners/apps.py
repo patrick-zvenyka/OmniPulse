@@ -1,7 +1,0 @@
-from django.apps import AppConfig
-
-
-class PractitionersConfig(AppConfig):
-    default_auto_field = 'django.db.models.BigAutoField'
-    name = 'apps.practitioners'
-    verbose_name = 'Hospital Clinical Staff & Practitioners'
