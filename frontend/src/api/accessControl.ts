@@ -1,0 +1,28 @@
+import { apiRequest, PaginatedResponse, toQueryString } from './client';
+import type { AuditLog, BreakGlassOverride, PatientConsent, Role, UserRoleMapping } from '../types/hospital';
+
+export const accessControlApi = {
+  listRoles: () => apiRequest<PaginatedResponse<Role>>('/access-control/roles/'),
+  createRole: (data: Partial<Role>) =>
+    apiRequest<Role>('/access-control/roles/', { method: 'POST', body: JSON.stringify(data) }),
+  listUserRoles: () => apiRequest<PaginatedResponse<UserRoleMapping>>('/access-control/user-roles/'),
+  assignUserRole: (data: Partial<UserRoleMapping>) =>
+    apiRequest<UserRoleMapping>('/access-control/user-roles/', { method: 'POST', body: JSON.stringify(data) }),
+  listBreakGlass: () => apiRequest<PaginatedResponse<BreakGlassOverride>>('/access-control/break-glass/'),
+  initiateBreakGlass: (data: Partial<BreakGlassOverride>) =>
+    apiRequest<BreakGlassOverride>('/access-control/break-glass/', { method: 'POST', body: JSON.stringify(data) }),
+  revokeBreakGlass: (id: number) =>
+    apiRequest<BreakGlassOverride>(`/access-control/break-glass/${id}/revoke/`, { method: 'POST', body: '{}' }),
+  markBreakGlassReviewed: (id: number) =>
+    apiRequest<BreakGlassOverride>(`/access-control/break-glass/${id}/mark-reviewed/`, {
+      method: 'POST',
+      body: '{}',
+    }),
+  listConsents: (patientId: number) =>
+    apiRequest<PaginatedResponse<PatientConsent>>(`/access-control/consents/${toQueryString({ patient: patientId })}`),
+  createConsent: (data: Partial<PatientConsent>) =>
+    apiRequest<PatientConsent>('/access-control/consents/', { method: 'POST', body: JSON.stringify(data) }),
+  listAuditLogs: (params: { action?: string; search?: string } = {}) =>
+    apiRequest<PaginatedResponse<AuditLog>>(`/access-control/audit-logs/${toQueryString(params)}`),
+};
+
