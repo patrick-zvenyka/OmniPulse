@@ -1,3 +1,4 @@
+from codecs import ignore_errors
 from django.contrib.auth import authenticate
 from django.db.models import Sum
 from rest_framework import status
@@ -5,13 +6,12 @@ from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from departments.models import Department, WardBed
-from encounters.models import DiagnosisICD11, Encounter, Referral, VitalSign
-from mortality.models import DeathRegistration
-from patients.models import Patient
-from pharmacies.models import MedicationDispensation
-from practitioners.models import Practitioner
+from apps.departments.models import Department, WardBed
+from apps.encounters.models import DiagnosisICD11, Encounter, Referral, VitalSign
+from apps.mortality.models import DeathRegistration
+from apps.patients.models import Patient
+from apps.pharmacies.models import MedicationDispensation
+from apps.practitioners.models import Practitioner
 from .models import AuditLog, BreakGlassOverride, HospitalUser, Role
 
 SLUG_TO_ROLE = {slug: role for role, slug in HospitalUser.ROLE_SLUGS.items()}

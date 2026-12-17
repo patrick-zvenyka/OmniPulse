@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { HOSPITAL_ROLES, type RoleSlug } from '../../api/auth';
-import { useAuth } from '../../context/AuthContext';
+import { HOSPITAL_ROLES, type RoleSlug } from '../api/auth';
+import { useAuth } from '../context/AuthContext';
 
 export function RoleLoginPage({ roleSlug }: { roleSlug: RoleSlug }) {
   const meta = HOSPITAL_ROLES.find((r) => r.slug === roleSlug) ?? HOSPITAL_ROLES[0];

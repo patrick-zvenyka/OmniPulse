@@ -1,17 +1,19 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
-import { HOSPITAL_ROLES } from './api/auth';
 import { Layout } from './components/Layout';
-import { RoleHubPage } from './pages/auth/RoleHubPage';
-import { RoleLoginPage } from './pages/auth/RoleLoginPage';
-import { RoleDashboardPage } from './pages/dashboards/RoleDashboardPage';
-import { PatientsPage } from './pages/patients/PatientsPage';
-import { DepartmentsPage } from './pages/departments/DepartmentsPage';
-import { PractitionersPage } from './pages/practitioners/PractitionersPage';
-import { EncountersPage } from './pages/encounters/EncountersPage';
-import { PharmaciesPage } from './pages/pharmacies/PharmaciesPage';
-import { MortalityPage } from './pages/mortality/MortalityPage';
-import { AccessControlPage } from './pages/access_control/AccessControlPage';
+import { RoleHubPage } from './components/RoleHubView';
+import { SystemAdminLoginPage } from './pages/system-admin/SystemAdminLoginPage';
+import { SystemAdminDashboardPage } from './pages/system-admin/SystemAdminDashboardPage';
+import { MedicalSuperintendentLoginPage } from './pages/medical-superintendent/MedicalSuperintendentLoginPage';
+import { MedicalSuperintendentDashboardPage } from './pages/medical-superintendent/MedicalSuperintendentDashboardPage';
+import { MatronLoginPage } from './pages/matron/MatronLoginPage';
+import { MatronDashboardPage } from './pages/matron/MatronDashboardPage';
+import { DoctorLoginPage } from './pages/doctor/DoctorLoginPage';
+import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
+import { NurseLoginPage } from './pages/nurse/NurseLoginPage';
+import { NurseDashboardPage } from './pages/nurse/NurseDashboardPage';
+import { StudentNurseLoginPage } from './pages/student-nurse/StudentNurseLoginPage';
+import { StudentNurseDashboardPage } from './pages/student-nurse/StudentNurseDashboardPage';
 
 export function App() {
   return (
@@ -19,30 +21,21 @@ export function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<RoleHubPage />} />
-          {HOSPITAL_ROLES.map((r) => (
-            <Route
-              key={`login-${r.slug}`}
-              path={`/login/${r.slug}`}
-              element={<RoleLoginPage roleSlug={r.slug} />}
-            />
-          ))}
+          <Route path="/login/system-admin" element={<SystemAdminLoginPage />} />
+          <Route path="/login/medical-superintendent" element={<MedicalSuperintendentLoginPage />} />
+          <Route path="/login/matron" element={<MatronLoginPage />} />
+          <Route path="/login/doctor" element={<DoctorLoginPage />} />
+          <Route path="/login/nurse" element={<NurseLoginPage />} />
+          <Route path="/login/student-nurse" element={<StudentNurseLoginPage />} />
 
           <Route element={<Layout />}>
             <Route index element={<Navigate to="/login" replace />} />
-            {HOSPITAL_ROLES.map((r) => (
-              <Route
-                key={`dash-${r.slug}`}
-                path={`/dashboard/${r.slug}`}
-                element={<RoleDashboardPage roleSlug={r.slug} />}
-              />
-            ))}
-            <Route path="/patients" element={<PatientsPage />} />
-            <Route path="/departments" element={<DepartmentsPage />} />
-            <Route path="/practitioners" element={<PractitionersPage />} />
-            <Route path="/encounters" element={<EncountersPage />} />
-            <Route path="/pharmacies" element={<PharmaciesPage />} />
-            <Route path="/mortality" element={<MortalityPage />} />
-            <Route path="/access-control" element={<AccessControlPage />} />
+            <Route path="/dashboard/system-admin" element={<SystemAdminDashboardPage />} />
+            <Route path="/dashboard/medical-superintendent" element={<MedicalSuperintendentDashboardPage />} />
+            <Route path="/dashboard/matron" element={<MatronDashboardPage />} />
+            <Route path="/dashboard/doctor" element={<DoctorDashboardPage />} />
+            <Route path="/dashboard/nurse" element={<NurseDashboardPage />} />
+            <Route path="/dashboard/student-nurse" element={<StudentNurseDashboardPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

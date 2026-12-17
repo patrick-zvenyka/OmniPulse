@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { HOSPITAL_ROLES } from '../../api/auth';
+import { HOSPITAL_ROLES } from '../api/auth';
 
 export function RoleHubPage() {
   return (
@@ -9,7 +9,6 @@ export function RoleHubPage() {
           <h2>OmniPulse Hospital Staff Portals</h2>
           <p className="page-subtitle">Select your hospital role to sign in to your dedicated auth and dashboard</p>
         </div>
-        <Link className="btn" to="/patients">Clinical Workspace</Link>
       </div>
 
       <div className="grid-3">

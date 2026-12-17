@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { authApi, HOSPITAL_ROLES, type RoleDashboardPayload, type RoleSlug } from '../../api/auth';
-import { useAuth } from '../../context/AuthContext';
-import { Badge } from '../../components/Badge';
+import { authApi, HOSPITAL_ROLES, type RoleDashboardPayload, type RoleSlug } from '../api/auth';
+import { useAuth } from '../context/AuthContext';
+import { Badge } from './Badge';
 
 export function RoleDashboardPage({ roleSlug }: { roleSlug: RoleSlug }) {
   const meta = HOSPITAL_ROLES.find((r) => r.slug === roleSlug)!;

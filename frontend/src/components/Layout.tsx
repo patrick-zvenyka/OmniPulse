@@ -1,30 +1,27 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
-  Activity,
-  Building2,
-  FileHeart,
-  LayoutDashboard,
+  ClipboardList,
+  GraduationCap,
+  HeartPulse,
   LogIn,
   LogOut,
-  Pill,
-  ShieldAlert,
+  ShieldCheck,
   Stethoscope,
-  Users,
+  UserCog,
 } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import type { HealthStatus } from '../types/hospital';
 import { Badge } from './Badge';
 
-const NAV_ITEMS = [
-  { to: '/patients', label: 'Patients', icon: Users },
-  { to: '/departments', label: 'Departments & Beds', icon: Building2 },
-  { to: '/practitioners', label: 'Practitioners', icon: Stethoscope },
-  { to: '/encounters', label: 'Encounters & Triage', icon: Activity },
-  { to: '/pharmacies', label: 'Pharmacy', icon: Pill },
-  { to: '/mortality', label: 'Mortality', icon: FileHeart },
-  { to: '/access-control', label: 'Access & Audit', icon: ShieldAlert },
+const ROLE_NAV_ITEMS = [
+  { to: '/dashboard/system-admin', label: 'System Admin', icon: ShieldCheck },
+  { to: '/dashboard/medical-superintendent', label: 'Medical Superintendent', icon: UserCog },
+  { to: '/dashboard/matron', label: 'Matron', icon: ClipboardList },
+  { to: '/dashboard/doctor', label: 'Doctor', icon: Stethoscope },
+  { to: '/dashboard/nurse', label: 'Nurse', icon: HeartPulse },
+  { to: '/dashboard/student-nurse', label: 'Student Nurse', icon: GraduationCap },
 ];
 
 export function Layout() {
@@ -51,16 +48,7 @@ export function Layout() {
           <small>Local Hospital System</small>
         </div>
         <nav className="nav-links">
-          {user && (
-            <NavLink
-              to={user.dashboard_path}
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            >
-              <LayoutDashboard size={17} />
-              <span>My Dashboard</span>
-            </NavLink>
-          )}
-          {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+          {ROLE_NAV_ITEMS.map(({ to, label, icon: Icon }) => (
             <NavLink
               key={to}
               to={to}
