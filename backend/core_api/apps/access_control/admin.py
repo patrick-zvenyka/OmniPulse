@@ -1,6 +1,30 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from .forms import RoleForm, UserRoleMappingForm, BreakGlassOverrideForm, PatientConsentForm
-from .models import Role, UserRoleMapping, BreakGlassOverride, PatientConsent, AuditLog
+from .models import HospitalUser, Role, UserRoleMapping, BreakGlassOverride, PatientConsent, AuditLog
+
+
+@admin.register(HospitalUser)
+class HospitalUserAdmin(BaseUserAdmin):
+    list_display = ('username', 'first_name', 'last_name', 'role', 'department', 'is_active', 'is_staff')
+    search_fields = ('username', 'first_name', 'last_name', 'email')
+    list_filter = ('role', 'is_active', 'is_staff', 'department')
+    ordering = ('username',)
+
+    fieldsets = (
+        (None, {'fields': ('username', 'password')}),
+        ('Personal Info', {'fields': ('first_name', 'last_name', 'email')}),
+        ('Hospital Assignment', {'fields': ('role', 'department', 'practitioner')}),
+        ('Permissions', {'fields': ('is_active', 'is_staff', 'is_superuser', 'groups', 'user_permissions')}),
+        ('Important Dates', {'fields': ('last_login',)}),
+    )
+
+    add_fieldsets = (
+        (None, {
+            'classes': ('wide',),
+            'fields': ('username', 'first_name', 'last_name', 'role', 'department', 'password1', 'password2'),
+        }),
+    )
 
 
 @admin.register(Role)

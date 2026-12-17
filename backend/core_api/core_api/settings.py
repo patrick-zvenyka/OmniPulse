@@ -35,6 +35,7 @@ INSTALLED_APPS = [
 
     # Third-party API & CORS support
     'rest_framework',
+    'rest_framework.authtoken',
     'corsheaders',
 
     # OmniPulse local hospital applications
@@ -98,6 +99,7 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+AUTH_USER_MODEL = 'access_control.HospitalUser'
 
 # Local React Frontend CORS Configuration
 CORS_ALLOWED_ORIGINS = [
@@ -110,6 +112,10 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 25,
     'DEFAULT_FILTER_BACKENDS': [
