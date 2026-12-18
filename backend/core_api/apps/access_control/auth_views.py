@@ -1,6 +1,6 @@
 from codecs import ignore_errors
 from django.contrib.auth import authenticate
-from django.db.models import Sum
+from django.db.models import Count, Sum
 from rest_framework import status
 from rest_framework.authtoken.models import Token
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -38,10 +38,23 @@ def _dashboard_payload(role: str, user: HospitalUser):
             'title': 'System Administration Dashboard',
             'metrics': {
                 'staff_accounts': HospitalUser.objects.count(),
+                'active_staff': HospitalUser.objects.filter(is_active=True).count(),
                 'rbac_roles': Role.objects.count(),
                 'audit_logs_total': AuditLog.objects.count(),
                 'active_break_glass': BreakGlassOverride.objects.filter(is_active=True).count(),
+                'total_patients': Patient.objects.count(),
+                'total_departments': Department.objects.count(),
+                'total_practitioners': Practitioner.objects.count(),
+                'total_encounters': Encounter.objects.count(),
             },
+            'role_distribution': list(
+                HospitalUser.objects.values('role').annotate(count=Count('id')).order_by('role')
+            ),
+            'staff_users': list(
+                HospitalUser.objects.values(
+                    'id', 'username', 'first_name', 'last_name', 'role', 'is_active', 'is_staff', 'date_joined'
+                ).order_by('username')
+            ),
             'recent_audit_logs': list(
                 AuditLog.objects.values('id', 'actor_id', 'action', 'resource_type', 'timestamp')[:5]
             ),

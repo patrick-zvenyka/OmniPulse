@@ -71,6 +71,17 @@ export interface RoleDashboardPayload {
   title: string;
   metrics: Record<string, number>;
   assigned_department?: string;
+  role_distribution?: Array<{ role: string; count: number }>;
+  staff_users?: Array<{
+    id: number;
+    username: string;
+    first_name: string;
+    last_name: string;
+    role: string;
+    is_active: boolean;
+    is_staff: boolean;
+    date_joined: string;
+  }>;
   recent_audit_logs?: Array<{ id: number; actor_id: string; action: string; resource_type: string; timestamp: string }>;
   pending_referrals?: Array<{ id: number; referral_number: string; target_specialty: string; priority: string }>;
   wards?: Array<{ id: number; code: string; name: string; bed_capacity: number; available_beds: number }>;

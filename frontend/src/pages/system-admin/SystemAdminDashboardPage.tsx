@@ -141,6 +141,8 @@ export function SystemAdminDashboardPage() {
   };
 
   const metrics = summary?.metrics ?? {};
+  const staffUsers = summary?.staff_users ?? [];
+  const roleDistribution = summary?.role_distribution ?? [];
 
   return (
     <div className="space-y-6">
@@ -178,6 +180,7 @@ export function SystemAdminDashboardPage() {
             <Users size={16} className="text-teal-700" />
           </div>
           <div className="mt-2 text-3xl font-bold text-slate-900">{metrics.staff_accounts ?? 0}</div>
+          <div className="mt-1 text-xs text-slate-500">{metrics.active_staff ?? 0} active</div>
         </div>
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -185,6 +188,7 @@ export function SystemAdminDashboardPage() {
             <KeyRound size={16} className="text-teal-700" />
           </div>
           <div className="mt-2 text-3xl font-bold text-slate-900">{metrics.rbac_roles ?? roles.length}</div>
+          <div className="mt-1 text-xs text-slate-500">{roleDistribution.length} system roles in use</div>
         </div>
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -192,6 +196,7 @@ export function SystemAdminDashboardPage() {
             <ShieldAlert size={16} className="text-rose-600" />
           </div>
           <div className="mt-2 text-3xl font-bold text-slate-900">{metrics.active_break_glass ?? 0}</div>
+          <div className="mt-1 text-xs text-slate-500">{overrides.length} total recorded</div>
         </div>
         <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
           <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-slate-500">
@@ -199,8 +204,94 @@ export function SystemAdminDashboardPage() {
             <FileSearch size={16} className="text-teal-700" />
           </div>
           <div className="mt-2 text-3xl font-bold text-slate-900">{metrics.audit_logs_total ?? auditLogs.length}</div>
+          <div className="mt-1 text-xs text-slate-500">Local security events</div>
         </div>
       </div>
+
+      {/* Database Overview & Role Breakdown */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+            Hospital Database Records
+          </h3>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="rounded-lg bg-slate-50 p-3 border border-slate-100">
+              <div className="text-xs text-slate-500">Patients</div>
+              <div className="text-xl font-bold text-slate-900">{metrics.total_patients ?? 0}</div>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-3 border border-slate-100">
+              <div className="text-xs text-slate-500">Departments</div>
+              <div className="text-xl font-bold text-slate-900">{metrics.total_departments ?? 0}</div>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-3 border border-slate-100">
+              <div className="text-xs text-slate-500">Practitioners</div>
+              <div className="text-xl font-bold text-slate-900">{metrics.total_practitioners ?? 0}</div>
+            </div>
+            <div className="rounded-lg bg-slate-50 p-3 border border-slate-100">
+              <div className="text-xs text-slate-500">Encounters</div>
+              <div className="text-xl font-bold text-slate-900">{metrics.total_encounters ?? 0}</div>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+            Staff Accounts by Role
+          </h3>
+          <div className="flex flex-wrap gap-2">
+            {roleDistribution.map((item) => (
+              <div
+                key={item.role}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"
+              >
+                <span className="font-semibold text-slate-700">{item.role}</span>
+                <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[11px] font-bold text-white">
+                  {item.count}
+                </span>
+              </div>
+            ))}
+            {roleDistribution.length === 0 && (
+              <span className="text-xs text-slate-500">No staff accounts found.</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Staff Accounts Directory */}
+      <section id="users" className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h3 className="text-sm font-semibold text-slate-900">Hospital Staff Accounts</h3>
+          <span className="text-xs text-slate-500">{staffUsers.length} accounts</span>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+              <tr>
+                <th className="px-5 py-3 font-semibold">Username</th>
+                <th className="px-5 py-3 font-semibold">Name</th>
+                <th className="px-5 py-3 font-semibold">Role</th>
+                <th className="px-5 py-3 font-semibold">Status</th>
+                <th className="px-5 py-3 font-semibold">Joined</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-sm">
+              {staffUsers.map((u) => (
+                <tr key={u.id} className="hover:bg-slate-50/70">
+                  <td className="px-5 py-3 font-semibold text-slate-800">{u.username}</td>
+                  <td className="px-5 py-3 text-slate-700">
+                    {`${u.first_name} ${u.last_name}`.trim() || '—'}
+                  </td>
+                  <td className="px-5 py-3"><Badge value={u.role} /></td>
+                  <td className="px-5 py-3"><Badge value={u.is_active ? 'ACTIVE' : 'INACTIVE'} /></td>
+                  <td className="px-5 py-3 text-slate-500">{new Date(u.date_joined).toLocaleDateString()}</td>
+                </tr>
+              ))}
+              {staffUsers.length === 0 && (
+                <tr><td colSpan={5} className="px-5 py-4 text-slate-500">No staff accounts found.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* RBAC Roles & Staff Mappings */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -253,7 +344,7 @@ export function SystemAdminDashboardPage() {
           </div>
         </section>
 
-        <section id="users" className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+        <section id="role-mappings" className="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-900">Staff Role Mappings</h3>
             <span className="text-xs text-slate-500">{userRoles.length} mappings</span>
