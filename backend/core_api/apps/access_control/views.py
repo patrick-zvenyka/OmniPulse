@@ -24,14 +24,14 @@ class IsSystemAdmin(BasePermission):
         )
 
 
-class StaffPagination(PageNumberPagination):
+class StandardTenPagination(PageNumberPagination):
     page_size = 10
 
 
 class HospitalUserViewSet(viewsets.ModelViewSet):
     queryset = HospitalUser.objects.select_related('department', 'practitioner').all()
     serializer_class = HospitalUserSerializer
-    pagination_class = StaffPagination
+    pagination_class = StandardTenPagination
     permission_classes = [IsAuthenticated, IsSystemAdmin]
     search_fields = ['username', 'first_name', 'last_name', 'email']
 
@@ -146,7 +146,18 @@ class UserRoleMappingViewSet(viewsets.ModelViewSet):
 class BreakGlassOverrideViewSet(viewsets.ModelViewSet):
     queryset = BreakGlassOverride.objects.select_related('practitioner', 'patient', 'encounter').all()
     serializer_class = BreakGlassOverrideSerializer
+    pagination_class = StandardTenPagination
     search_fields = ['override_code', 'patient__mrn', 'practitioner__last_name', 'emergency_reason']
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        is_active = self.request.query_params.get('is_active')
+        reviewed = self.request.query_params.get('reviewed_by_auditor')
+        if is_active is not None:
+            queryset = queryset.filter(is_active=is_active.lower() == 'true')
+        if reviewed is not None:
+            queryset = queryset.filter(reviewed_by_auditor=reviewed.lower() == 'true')
+        return queryset
 
     def perform_create(self, serializer):
         override = serializer.save()

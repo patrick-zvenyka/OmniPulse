@@ -12,6 +12,7 @@ import { SystemAdminLoginPage } from './pages/system-admin/SystemAdminLoginPage'
 import { SystemAdminDashboardPage } from './pages/system-admin/SystemAdminDashboardPage';
 import { SystemAdminRbacRolesPage } from './pages/system-admin/SystemAdminRbacRolesPage';
 import { SystemAdminStaffAccountsPage } from './pages/system-admin/SystemAdminStaffAccountsPage';
+import { SystemAdminBreakGlassPage } from './pages/system-admin/SystemAdminBreakGlassPage';
 import { MedicalSuperintendentLoginPage } from './pages/medical-superintendent/MedicalSuperintendentLoginPage';
 import { MedicalSuperintendentDashboardPage } from './pages/medical-superintendent/MedicalSuperintendentDashboardPage';
 import { MatronLoginPage } from './pages/matron/MatronLoginPage';
@@ -66,6 +67,7 @@ export function App() {
               <Route path="/dashboard/system-admin" element={<SystemAdminDashboardPage />} />
               <Route path="/dashboard/system-admin/roles" element={<SystemAdminRbacRolesPage />} />
               <Route path="/dashboard/system-admin/staff" element={<SystemAdminStaffAccountsPage />} />
+              <Route path="/dashboard/system-admin/break-glass" element={<SystemAdminBreakGlassPage />} />
             </Route>
             <Route element={<MedicalSuperintendentLayout />}>
               <Route path="/dashboard/medical-superintendent" element={<MedicalSuperintendentDashboardPage />} />

@@ -36,7 +36,9 @@ export const accessControlApi = {
   deleteUserRole: (id: number) =>
     apiRequest<void>(`/access-control/user-roles/${id}/`, { method: 'DELETE' }),
 
-  listBreakGlass: () => apiRequest<PaginatedResponse<BreakGlassOverride>>('/access-control/break-glass/'),
+  listBreakGlass: (
+    params: { search?: string; is_active?: boolean; reviewed_by_auditor?: boolean; page?: number } = {},
+  ) => apiRequest<PaginatedResponse<BreakGlassOverride>>(`/access-control/break-glass/${toQueryString(params)}`),
   initiateBreakGlass: (data: Partial<BreakGlassOverride>) =>
     apiRequest<BreakGlassOverride>('/access-control/break-glass/', { method: 'POST', body: JSON.stringify(data) }),
   revokeBreakGlass: (id: number) =>
