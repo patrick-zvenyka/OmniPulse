@@ -1,7 +1,23 @@
 import { apiRequest, PaginatedResponse, toQueryString } from './client';
-import type { AuditLog, BreakGlassOverride, PatientConsent, Role, UserRoleMapping } from '../types/hospital';
+import type { AuditLog, BreakGlassOverride, PatientConsent, Role, StaffAccount, UserRoleMapping } from '../types/hospital';
 
 export const accessControlApi = {
+  listStaff: (params: { search?: string; role?: string; is_active?: boolean; page?: number } = {}) =>
+    apiRequest<PaginatedResponse<StaffAccount>>(`/access-control/staff/${toQueryString(params)}`),
+  createStaff: (data: Partial<StaffAccount>) =>
+    apiRequest<StaffAccount>('/access-control/staff/', { method: 'POST', body: JSON.stringify(data) }),
+  updateStaff: (id: number, data: Partial<StaffAccount>) =>
+    apiRequest<StaffAccount>(`/access-control/staff/${id}/`, { method: 'PATCH', body: JSON.stringify(data) }),
+  deleteStaff: (id: number) =>
+    apiRequest<void>(`/access-control/staff/${id}/`, { method: 'DELETE' }),
+  toggleStaffActive: (id: number) =>
+    apiRequest<StaffAccount>(`/access-control/staff/${id}/toggle-active/`, { method: 'POST', body: '{}' }),
+  resetStaffPassword: (id: number, password: string) =>
+    apiRequest<{ detail: string }>(`/access-control/staff/${id}/reset-password/`, {
+      method: 'POST',
+      body: JSON.stringify({ password }),
+    }),
+
   listRoles: (params: { search?: string } = {}) =>
     apiRequest<PaginatedResponse<Role>>(`/access-control/roles/${toQueryString(params)}`),
   createRole: (data: Partial<Role>) =>

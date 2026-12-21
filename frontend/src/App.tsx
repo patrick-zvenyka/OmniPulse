@@ -11,6 +11,7 @@ import { Layout as StudentNurseLayout } from './common/student-nurse/Layout';
 import { SystemAdminLoginPage } from './pages/system-admin/SystemAdminLoginPage';
 import { SystemAdminDashboardPage } from './pages/system-admin/SystemAdminDashboardPage';
 import { SystemAdminRbacRolesPage } from './pages/system-admin/SystemAdminRbacRolesPage';
+import { SystemAdminStaffAccountsPage } from './pages/system-admin/SystemAdminStaffAccountsPage';
 import { MedicalSuperintendentLoginPage } from './pages/medical-superintendent/MedicalSuperintendentLoginPage';
 import { MedicalSuperintendentDashboardPage } from './pages/medical-superintendent/MedicalSuperintendentDashboardPage';
 import { MatronLoginPage } from './pages/matron/MatronLoginPage';
@@ -64,6 +65,7 @@ export function App() {
             <Route element={<SystemAdminLayout />}>
               <Route path="/dashboard/system-admin" element={<SystemAdminDashboardPage />} />
               <Route path="/dashboard/system-admin/roles" element={<SystemAdminRbacRolesPage />} />
+              <Route path="/dashboard/system-admin/staff" element={<SystemAdminStaffAccountsPage />} />
             </Route>
             <Route element={<MedicalSuperintendentLayout />}>
               <Route path="/dashboard/medical-superintendent" element={<MedicalSuperintendentDashboardPage />} />

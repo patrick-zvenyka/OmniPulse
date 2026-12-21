@@ -1,6 +1,51 @@
 from django.utils import timezone
 from rest_framework import serializers
-from .models import Role, UserRoleMapping, BreakGlassOverride, PatientConsent, AuditLog
+from .models import AuditLog, BreakGlassOverride, HospitalUser, PatientConsent, Role, UserRoleMapping
+
+
+class HospitalUserSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, required=False, allow_blank=False, min_length=6)
+    department_name = serializers.CharField(source='department.name', read_only=True)
+    role_label = serializers.CharField(source='get_role_display', read_only=True)
+
+    class Meta:
+        model = HospitalUser
+        fields = [
+            'id',
+            'username',
+            'email',
+            'first_name',
+            'last_name',
+            'role',
+            'role_label',
+            'department',
+            'department_name',
+            'practitioner',
+            'is_active',
+            'is_staff',
+            'date_joined',
+            'last_login',
+            'password',
+        ]
+        read_only_fields = ['id', 'date_joined', 'last_login']
+
+    def validate(self, attrs):
+        if not self.instance and not attrs.get('password'):
+            raise serializers.ValidationError({'password': 'Password is required when creating a staff account.'})
+        return attrs
+
+    def create(self, validated_data):
+        password = validated_data.pop('password')
+        return HospitalUser.objects.create_user(password=password, **validated_data)
+
+    def update(self, instance, validated_data):
+        password = validated_data.pop('password', None)
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        if password:
+            instance.set_password(password)
+        instance.save()
+        return instance
 
 
 class RoleSerializer(serializers.ModelSerializer):

@@ -1,15 +1,124 @@
 from django.utils import timezone
 from rest_framework import viewsets, status
 from rest_framework.decorators import action
+from rest_framework.pagination import PageNumberPagination
+from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.response import Response
-from .models import Role, UserRoleMapping, BreakGlassOverride, PatientConsent, AuditLog
+from .models import Role, UserRoleMapping, BreakGlassOverride, PatientConsent, AuditLog, HospitalUser
 from .serializers import (
+    HospitalUserSerializer,
     RoleSerializer,
     UserRoleMappingSerializer,
     BreakGlassOverrideSerializer,
     PatientConsentSerializer,
     AuditLogSerializer,
 )
+
+
+class IsSystemAdmin(BasePermission):
+    def has_permission(self, request, view):
+        return bool(
+            request.user
+            and request.user.is_authenticated
+            and getattr(request.user, 'role', None) == 'SYSTEM_ADMIN'
+        )
+
+
+class StaffPagination(PageNumberPagination):
+    page_size = 10
+
+
+class HospitalUserViewSet(viewsets.ModelViewSet):
+    queryset = HospitalUser.objects.select_related('department', 'practitioner').all()
+    serializer_class = HospitalUserSerializer
+    pagination_class = StaffPagination
+    permission_classes = [IsAuthenticated, IsSystemAdmin]
+    search_fields = ['username', 'first_name', 'last_name', 'email']
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        role_param = self.request.query_params.get('role')
+        is_active = self.request.query_params.get('is_active')
+        if role_param:
+            queryset = queryset.filter(role=role_param)
+        if is_active is not None:
+            queryset = queryset.filter(is_active=is_active.lower() == 'true')
+        return queryset
+
+    def perform_create(self, serializer):
+        staff = serializer.save()
+        AuditLog.objects.create(
+            actor_id=self.request.user.username,
+            actor_role=self.request.user.role,
+            action='CREATE',
+            resource_type='HospitalUser',
+            resource_id=staff.username,
+            ip_address=self.request.META.get('REMOTE_ADDR'),
+        )
+
+    def perform_update(self, serializer):
+        staff = serializer.save()
+        AuditLog.objects.create(
+            actor_id=self.request.user.username,
+            actor_role=self.request.user.role,
+            action='UPDATE',
+            resource_type='HospitalUser',
+            resource_id=staff.username,
+            ip_address=self.request.META.get('REMOTE_ADDR'),
+        )
+
+    def perform_destroy(self, instance):
+        username = instance.username
+        instance.delete()
+        AuditLog.objects.create(
+            actor_id=self.request.user.username,
+            actor_role=self.request.user.role,
+            action='DELETE',
+            resource_type='HospitalUser',
+            resource_id=username,
+            ip_address=self.request.META.get('REMOTE_ADDR'),
+        )
+
+    @action(detail=True, methods=['post'], url_path='toggle-active')
+    def toggle_active(self, request, pk=None):
+        staff = self.get_object()
+        if staff.id == request.user.id:
+            return Response(
+                {'detail': 'You cannot deactivate your own active admin account.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        staff.is_active = not staff.is_active
+        staff.save(update_fields=['is_active'])
+        AuditLog.objects.create(
+            actor_id=request.user.username,
+            actor_role=request.user.role,
+            action='UPDATE',
+            resource_type='HospitalUser',
+            resource_id=staff.username,
+            ip_address=request.META.get('REMOTE_ADDR'),
+        )
+        return Response(HospitalUserSerializer(staff).data)
+
+    @action(detail=True, methods=['post'], url_path='reset-password')
+    def reset_password(self, request, pk=None):
+        staff = self.get_object()
+        new_password = request.data.get('password', '')
+        if len(new_password) < 6:
+            return Response(
+                {'detail': 'Password must be at least 6 characters.'},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        staff.set_password(new_password)
+        staff.save(update_fields=['password'])
+        AuditLog.objects.create(
+            actor_id=request.user.username,
+            actor_role=request.user.role,
+            action='UPDATE',
+            resource_type='HospitalUserPassword',
+            resource_id=staff.username,
+            ip_address=request.META.get('REMOTE_ADDR'),
+        )
+        return Response({'detail': f'Password updated for {staff.username}.'})
 
 
 class RoleViewSet(viewsets.ModelViewSet):

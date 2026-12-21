@@ -1,6 +1,7 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from .views import (
+    HospitalUserViewSet,
     RoleViewSet,
     UserRoleMappingViewSet,
     BreakGlassOverrideViewSet,
@@ -11,6 +12,7 @@ from .views import (
 app_name = 'access_control'
 
 router = DefaultRouter()
+router.register(r'staff', HospitalUserViewSet, basename='staff-user')
 router.register(r'roles', RoleViewSet, basename='role')
 router.register(r'user-roles', UserRoleMappingViewSet, basename='user-role')
 router.register(r'break-glass', BreakGlassOverrideViewSet, basename='break-glass')

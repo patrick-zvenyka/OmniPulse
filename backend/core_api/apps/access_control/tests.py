@@ -56,3 +56,39 @@ class RoleAuthAndDashboardTests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {doc_login.data['token']}")
         bad_dash = self.client.get('/api/auth/matron/dashboard/')
         self.assertEqual(bad_dash.status_code, 403)
+
+    def test_system_admin_staff_crud(self):
+        # Non-admin cannot access staff management
+        doc_login = self.client.post('/api/auth/doctor/login/', {
+            'username': 'doctor',
+            'password': 'Password123!',
+        }, format='json')
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {doc_login.data['token']}")
+        self.assertEqual(self.client.get('/api/access-control/staff/').status_code, 403)
+
+        # System admin can create, toggle-active, and reset password
+        admin_login = self.client.post('/api/auth/system-admin/login/', {
+            'username': 'sysadmin',
+            'password': 'Password123!',
+        }, format='json')
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {admin_login.data['token']}")
+
+        create_res = self.client.post('/api/access-control/staff/', {
+            'username': 'newdoc',
+            'first_name': 'Sam',
+            'last_name': 'Kerr',
+            'email': 'sam.kerr@hospital.local',
+            'role': 'DOCTOR',
+            'password': 'NewPassword123!',
+        }, format='json')
+        self.assertEqual(create_res.status_code, 201)
+        staff_id = create_res.data['id']
+
+        toggle_res = self.client.post(f'/api/access-control/staff/{staff_id}/toggle-active/', {}, format='json')
+        self.assertEqual(toggle_res.status_code, 200)
+        self.assertFalse(toggle_res.data['is_active'])
+
+        pw_res = self.client.post(f'/api/access-control/staff/{staff_id}/reset-password/', {
+            'password': 'UpdatedPass123!',
+        }, format='json')
+        self.assertEqual(pw_res.status_code, 200)

@@ -309,6 +309,24 @@ export interface PatientConsent {
   updated_at: string;
 }
 
+export interface StaffAccount {
+  id: number;
+  username: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  role: 'SYSTEM_ADMIN' | 'MEDICAL_SUPERINTENDENT' | 'MATRON' | 'DOCTOR' | 'NURSE' | 'STUDENT_NURSE';
+  role_label?: string;
+  department: number | null;
+  department_name?: string | null;
+  practitioner: number | null;
+  is_active: boolean;
+  is_staff: boolean;
+  date_joined: string;
+  last_login: string | null;
+  password?: string;
+}
+
 export interface AuditLog {
   id: number;
   actor_id: string;
