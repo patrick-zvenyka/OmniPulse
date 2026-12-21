@@ -203,6 +203,7 @@ class PatientConsentViewSet(viewsets.ModelViewSet):
 class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = AuditLog.objects.select_related('patient').all()
     serializer_class = AuditLogSerializer
+    pagination_class = StandardTenPagination
     search_fields = ['actor_id', 'resource_type', 'resource_id', 'patient__mrn']
 
     def get_queryset(self):
@@ -216,4 +217,10 @@ class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
             val = self.request.query_params.get(param)
             if val:
                 queryset = queryset.filter(**{field: val})
+        date_from = self.request.query_params.get('date_from')
+        date_to = self.request.query_params.get('date_to')
+        if date_from:
+            queryset = queryset.filter(timestamp__date__gte=date_from)
+        if date_to:
+            queryset = queryset.filter(timestamp__date__lte=date_to)
         return queryset

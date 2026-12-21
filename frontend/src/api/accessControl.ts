@@ -52,6 +52,14 @@ export const accessControlApi = {
     apiRequest<PaginatedResponse<PatientConsent>>(`/access-control/consents/${toQueryString({ patient: patientId })}`),
   createConsent: (data: Partial<PatientConsent>) =>
     apiRequest<PatientConsent>('/access-control/consents/', { method: 'POST', body: JSON.stringify(data) }),
-  listAuditLogs: (params: { action?: string; search?: string } = {}) =>
-    apiRequest<PaginatedResponse<AuditLog>>(`/access-control/audit-logs/${toQueryString(params)}`),
+  listAuditLogs: (
+    params: {
+      action?: string;
+      resource_type?: string;
+      search?: string;
+      date_from?: string;
+      date_to?: string;
+      page?: number;
+    } = {},
+  ) => apiRequest<PaginatedResponse<AuditLog>>(`/access-control/audit-logs/${toQueryString(params)}`),
 };
