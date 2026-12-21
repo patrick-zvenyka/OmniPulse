@@ -2,12 +2,24 @@ import { apiRequest, PaginatedResponse, toQueryString } from './client';
 import type { AuditLog, BreakGlassOverride, PatientConsent, Role, UserRoleMapping } from '../types/hospital';
 
 export const accessControlApi = {
-  listRoles: () => apiRequest<PaginatedResponse<Role>>('/access-control/roles/'),
+  listRoles: (params: { search?: string } = {}) =>
+    apiRequest<PaginatedResponse<Role>>(`/access-control/roles/${toQueryString(params)}`),
   createRole: (data: Partial<Role>) =>
     apiRequest<Role>('/access-control/roles/', { method: 'POST', body: JSON.stringify(data) }),
-  listUserRoles: () => apiRequest<PaginatedResponse<UserRoleMapping>>('/access-control/user-roles/'),
+  updateRole: (id: number, data: Partial<Role>) =>
+    apiRequest<Role>(`/access-control/roles/${id}/`, { method: 'PATCH', body: JSON.stringify(data) }),
+  deleteRole: (id: number) =>
+    apiRequest<void>(`/access-control/roles/${id}/`, { method: 'DELETE' }),
+
+  listUserRoles: (params: { user_identifier?: string; is_active?: boolean } = {}) =>
+    apiRequest<PaginatedResponse<UserRoleMapping>>(`/access-control/user-roles/${toQueryString(params)}`),
   assignUserRole: (data: Partial<UserRoleMapping>) =>
     apiRequest<UserRoleMapping>('/access-control/user-roles/', { method: 'POST', body: JSON.stringify(data) }),
+  updateUserRole: (id: number, data: Partial<UserRoleMapping>) =>
+    apiRequest<UserRoleMapping>(`/access-control/user-roles/${id}/`, { method: 'PATCH', body: JSON.stringify(data) }),
+  deleteUserRole: (id: number) =>
+    apiRequest<void>(`/access-control/user-roles/${id}/`, { method: 'DELETE' }),
+
   listBreakGlass: () => apiRequest<PaginatedResponse<BreakGlassOverride>>('/access-control/break-glass/'),
   initiateBreakGlass: (data: Partial<BreakGlassOverride>) =>
     apiRequest<BreakGlassOverride>('/access-control/break-glass/', { method: 'POST', body: JSON.stringify(data) }),
@@ -25,4 +37,3 @@ export const accessControlApi = {
   listAuditLogs: (params: { action?: string; search?: string } = {}) =>
     apiRequest<PaginatedResponse<AuditLog>>(`/access-control/audit-logs/${toQueryString(params)}`),
 };
-

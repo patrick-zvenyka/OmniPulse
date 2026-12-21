@@ -12,6 +12,7 @@ export interface EndpointNavItem {
   to: string;
   label: string;
   icon: LucideIcon;
+  end?: boolean;
 }
 
 interface SidebarContextValue {
@@ -53,10 +54,11 @@ export function EndpointSideBar({
           </div>
         </div>
         <nav className="flex flex-col gap-1">
-          {navItems.map(({ to, label, icon: Icon }) => (
+          {navItems.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
+              end={end}
               className={({ isActive }) =>
                 `flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
