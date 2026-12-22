@@ -22,6 +22,7 @@ import { MortalityOversightPage } from './pages/medical-superintendent/Mortality
 import { MatronLoginPage } from './pages/matron/MatronLoginPage';
 import { MatronDashboardPage } from './pages/matron/MatronDashboardPage';
 import { MatronWardBedBoardPage } from './pages/matron/MatronWardBedBoardPage';
+import { MatronNursingStaffPage } from './pages/matron/MatronNursingStaffPage';
 import { DoctorLoginPage } from './pages/doctor/DoctorLoginPage';
 import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
 import { NurseLoginPage } from './pages/nurse/NurseLoginPage';
@@ -84,6 +85,7 @@ export function App() {
             <Route element={<MatronLayout />}>
               <Route path="/dashboard/matron" element={<MatronDashboardPage />} />
               <Route path="/dashboard/matron/ward-beds" element={<MatronWardBedBoardPage />} />
+              <Route path="/dashboard/matron/nursing-staff" element={<MatronNursingStaffPage />} />
             </Route>
             <Route element={<DoctorLayout />}>
               <Route path="/dashboard/doctor" element={<DoctorDashboardPage />} />
