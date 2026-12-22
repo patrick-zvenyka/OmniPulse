@@ -15,8 +15,14 @@ export const encountersApi = {
     apiRequest<DiagnosisICD11>(`/encounters/${id}/diagnoses/`, { method: 'POST', body: JSON.stringify(data) }),
   addReferral: (id: number, data: Partial<Referral>) =>
     apiRequest<Referral>(`/encounters/${id}/referrals/`, { method: 'POST', body: JSON.stringify(data) }),
-  listReferrals: (params: { status?: string; priority?: string } = {}) =>
-    apiRequest<PaginatedResponse<Referral>>(`/encounters/referrals/${toQueryString(params)}`),
+  listReferrals: (
+    params: { search?: string; status?: string; priority?: string; target_department?: number; page?: number } = {},
+  ) => apiRequest<PaginatedResponse<Referral>>(`/encounters/referrals/${toQueryString(params)}`),
+  createReferral: (data: Partial<Referral>) =>
+    apiRequest<Referral>('/encounters/referrals/', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
   updateReferralStatus: (id: number, status: Referral['status']) =>
     apiRequest<Referral>(`/encounters/referrals/${id}/`, {
       method: 'PATCH',

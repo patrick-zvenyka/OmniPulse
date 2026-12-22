@@ -17,6 +17,7 @@ import { SystemAdminAuditLogsPage } from './pages/system-admin/SystemAdminAuditL
 import { MedicalSuperintendentLoginPage } from './pages/medical-superintendent/MedicalSuperintendentLoginPage';
 import { MedicalSuperintendentDashboardPage } from './pages/medical-superintendent/MedicalSuperintendentDashboardPage';
 import { HospitalCapacityPage } from './pages/medical-superintendent/HospitalCapacityPage';
+import { ReferralsPage } from './pages/medical-superintendent/ReferralsPage';
 import { MatronLoginPage } from './pages/matron/MatronLoginPage';
 import { MatronDashboardPage } from './pages/matron/MatronDashboardPage';
 import { DoctorLoginPage } from './pages/doctor/DoctorLoginPage';
@@ -75,6 +76,7 @@ export function App() {
             <Route element={<MedicalSuperintendentLayout />}>
               <Route path="/dashboard/medical-superintendent" element={<MedicalSuperintendentDashboardPage />} />
               <Route path="/dashboard/medical-superintendent/capacity" element={<HospitalCapacityPage />} />
+              <Route path="/dashboard/medical-superintendent/referrals" element={<ReferralsPage />} />
             </Route>
             <Route element={<MatronLayout />}>
               <Route path="/dashboard/matron" element={<MatronDashboardPage />} />
