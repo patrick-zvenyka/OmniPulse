@@ -2,7 +2,7 @@ import { apiRequest, PaginatedResponse, toQueryString } from './client';
 import type { DeathRegistration } from '../types/hospital';
 
 export const mortalityApi = {
-  list: (params: { search?: string; status?: string } = {}) =>
+  list: (params: { search?: string; status?: string; place_of_death_type?: string } = {}) =>
     apiRequest<PaginatedResponse<DeathRegistration>>(`/mortality/${toQueryString(params)}`),
   get: (id: number) => apiRequest<DeathRegistration>(`/mortality/${id}/`),
   create: (data: Partial<DeathRegistration>) =>
@@ -12,4 +12,3 @@ export const mortalityApi = {
   certify: (id: number) =>
     apiRequest<DeathRegistration>(`/mortality/${id}/certify/`, { method: 'POST', body: '{}' }),
 };
-
