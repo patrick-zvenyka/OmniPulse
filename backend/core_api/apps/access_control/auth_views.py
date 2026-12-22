@@ -98,7 +98,16 @@ def _dashboard_payload(role: str, user: HospitalUser):
                 'available_beds': WardBed.objects.filter(status='AVAILABLE').count(),
                 'nurses_count': HospitalUser.objects.filter(role='NURSE', is_active=True).count(),
                 'student_nurses_count': HospitalUser.objects.filter(role='STUDENT_NURSE', is_active=True).count(),
+                'active_inpatient_encounters': Encounter.objects.filter(
+                    encounter_type='INPATIENT', status='IN_PROGRESS'
+                ).count(),
             },
+            'nursing_staff': list(
+                HospitalUser.objects.filter(role__in=['MATRON', 'NURSE', 'STUDENT_NURSE'])
+                .select_related('department')
+                .values('id', 'username', 'first_name', 'last_name', 'role', 'department__name', 'is_active')
+                .order_by('role', 'username')
+            ),
             'wards': list(
                 Department.objects.filter(is_active=True).values(
                     'id', 'code', 'name', 'bed_capacity', 'available_beds'

@@ -85,6 +85,15 @@ export interface RoleDashboardPayload {
   recent_audit_logs?: Array<{ id: number; actor_id: string; action: string; resource_type: string; timestamp: string }>;
   pending_referrals?: Array<{ id: number; referral_number: string; target_specialty: string; priority: string }>;
   wards?: Array<{ id: number; code: string; name: string; bed_capacity: number; available_beds: number }>;
+  nursing_staff?: Array<{
+    id: number;
+    username: string;
+    first_name: string;
+    last_name: string;
+    role: string;
+    department__name: string | null;
+    is_active: boolean;
+  }>;
   active_encounters?: Array<{ id: number; encounter_number: string; encounter_type: string; patient__mrn: string; department__name: string; chief_complaint: string }>;
   recent_vitals?: Array<{ id: number; encounter__encounter_number: string; encounter__patient__mrn: string; temperature_celsius: string | null; systolic_bp: number | null; diastolic_bp: number | null; oxygen_saturation_pct: string | null }>;
   triage_queue?: Array<{ id: number; encounter_number: string; patient__mrn: string; department__name: string; encounter_type: string }>;
