@@ -17,5 +17,10 @@ export const encountersApi = {
     apiRequest<Referral>(`/encounters/${id}/referrals/`, { method: 'POST', body: JSON.stringify(data) }),
   listReferrals: (params: { status?: string; priority?: string } = {}) =>
     apiRequest<PaginatedResponse<Referral>>(`/encounters/referrals/${toQueryString(params)}`),
+  updateReferralStatus: (id: number, status: Referral['status']) =>
+    apiRequest<Referral>(`/encounters/referrals/${id}/`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
 };
 

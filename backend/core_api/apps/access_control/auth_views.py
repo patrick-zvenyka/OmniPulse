@@ -65,16 +65,21 @@ def _dashboard_payload(role: str, user: HospitalUser):
             total_capacity=Sum('bed_capacity'),
             total_available=Sum('available_beds'),
         )
+        total_cap = bed_totals['total_capacity'] or 0
+        total_avail = bed_totals['total_available'] or 0
         return {
             'role': role,
             'title': 'Medical Superintendent Executive Dashboard',
             'metrics': {
                 'total_patients': Patient.objects.count(),
+                'admitted_patients': Patient.objects.filter(status='ADMITTED').count(),
                 'active_encounters': Encounter.objects.filter(status='IN_PROGRESS').count(),
                 'practitioners_active': Practitioner.objects.filter(status='ACTIVE').count(),
                 'mortality_drafts': DeathRegistration.objects.filter(status='DRAFT').count(),
-                'bed_capacity': bed_totals['total_capacity'] or 0,
-                'beds_available': bed_totals['total_available'] or 0,
+                'certified_deaths': DeathRegistration.objects.filter(status='CERTIFIED').count(),
+                'bed_capacity': total_cap,
+                'beds_available': total_avail,
+                'beds_occupied': max(0, total_cap - total_avail),
             },
             'pending_referrals': list(
                 Referral.objects.filter(status='PENDING').values(
