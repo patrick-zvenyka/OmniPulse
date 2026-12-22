@@ -11,6 +11,8 @@ export const departmentsApi = {
     apiRequest<Department>(`/departments/${id}/`, { method: 'PATCH', body: JSON.stringify(data) }),
   listBeds: (departmentId: number) =>
     apiRequest<WardBed[]>(`/departments/${departmentId}/beds/`),
+  listAllBeds: (params: { department?: number; status?: string; search?: string } = {}) =>
+    apiRequest<PaginatedResponse<WardBed>>(`/departments/beds/${toQueryString(params)}`),
   createBed: (data: { department: number; bed_number: string; room_number?: string; status?: WardBed['status'] }) =>
     apiRequest<WardBed>('/departments/beds/', { method: 'POST', body: JSON.stringify(data) }),
   updateBed: (bedId: number, data: Partial<WardBed>) =>
