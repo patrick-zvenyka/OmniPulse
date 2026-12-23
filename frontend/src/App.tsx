@@ -23,6 +23,7 @@ import { MatronLoginPage } from './pages/matron/MatronLoginPage';
 import { MatronDashboardPage } from './pages/matron/MatronDashboardPage';
 import { MatronWardBedBoardPage } from './pages/matron/MatronWardBedBoardPage';
 import { MatronNursingStaffPage } from './pages/matron/MatronNursingStaffPage';
+import { MatronAdmissionsPage } from './pages/matron/MatronAdmissionsPage';
 import { DoctorLoginPage } from './pages/doctor/DoctorLoginPage';
 import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
 import { NurseLoginPage } from './pages/nurse/NurseLoginPage';
@@ -86,6 +87,7 @@ export function App() {
               <Route path="/dashboard/matron" element={<MatronDashboardPage />} />
               <Route path="/dashboard/matron/ward-beds" element={<MatronWardBedBoardPage />} />
               <Route path="/dashboard/matron/nursing-staff" element={<MatronNursingStaffPage />} />
+              <Route path="/dashboard/matron/admissions" element={<MatronAdmissionsPage />} />
             </Route>
             <Route element={<DoctorLayout />}>
               <Route path="/dashboard/doctor" element={<DoctorDashboardPage />} />
